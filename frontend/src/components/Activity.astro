@@ -1,14 +1,13 @@
 ---
+import "../styles/activity.css";
 import BrandIcon from "./BrandIcon.astro";
 import SectionTitle from "./SectionTitle.astro";
-interface Props {
-  heading?: boolean;
-}
-const { heading = false } = Astro.props;
 ---
 
 <section id="activity" class="section activity-section">
-  <SectionTitle title="Activity" class={heading ? undefined : "mobile-only"} />
+  <slot name="heading">
+    <SectionTitle title="Activity" />
+  </slot>
   <div class="activity-content">
     <div class="activity-copy">
       <p>
