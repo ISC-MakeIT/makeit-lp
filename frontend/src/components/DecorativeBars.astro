@@ -1,22 +1,27 @@
----
-interface Props {
-  mobile?: boolean;
-}
-const { mobile = false } = Astro.props;
----
-
-<span
-  class:list={["decorative-bars", { "slanted-bars": mobile }]}
-  aria-hidden="true"
->
-  <span></span>
-  <span></span>
-  <span></span>
-</span>
+<div class="decorative-lines" aria-hidden="true">
+  <span class="decorative-bars">
+    <span></span>
+    <span></span>
+    <span></span>
+  </span>
+</div>
 <style>
+  .decorative-lines {
+    position: absolute;
+    width: calc(1643.02 * var(--u));
+    height: calc(1476.317 * var(--u));
+    left: calc(-439.34 * var(--u));
+    top: calc(-365.05 * var(--u));
+    transform: rotate(49.5deg);
+    pointer-events: none;
+  }
   .decorative-bars {
     display: block;
-    position: relative;
+    position: absolute;
+    left: calc(643.803 * var(--u));
+    top: calc(-190.402 * var(--u));
+    width: calc(355.414 * var(--u));
+    height: calc(1857.12 * var(--u));
   }
   .decorative-bars > span {
     position: absolute;
@@ -24,44 +29,54 @@ const { mobile = false } = Astro.props;
     width: calc(89.7511 * var(--u));
     height: 100%;
     border: calc(2 * var(--u)) solid var(--bar-color);
-    background: var(--bar-fill);
+    background: color-mix(in srgb, var(--bar-color) 10%, transparent);
   }
   .decorative-bars > span:nth-child(1) {
     left: 0;
-    --bar-color: #e60013;
-    --bar-fill: #e600131a;
+    --bar-color: var(--logo-red);
   }
   .decorative-bars > span:nth-child(2) {
     left: calc(132.832 * var(--u));
-    --bar-color: #303967;
-    --bar-fill: #3039671a;
+    --bar-color: var(--logo-blue);
   }
   .decorative-bars > span:nth-child(3) {
     left: calc(265.663 * var(--u));
-    --bar-color: #ffe201;
-    --bar-fill: #ffe2011a;
+    --bar-color: var(--logo-yellow);
   }
-  .slanted-bars {
-    opacity: 0.5;
-  }
-  .slanted-bars > span {
-    width: calc(37.2773 * var(--u));
-    transform: matrix(1, 0, -0.366083, 0.930582, 0, 0);
-    transform-origin: top left;
-  }
-  .slanted-bars > span:nth-child(1) {
-    left: calc(214.437 * var(--u));
-    top: calc(32.4435 * var(--u));
-    height: calc(578.664 * var(--u));
-  }
-  .slanted-bars > span:nth-child(2) {
-    left: calc(286.709 * var(--u));
-    top: 0;
-    height: calc(783.181 * var(--u));
-  }
-  .slanted-bars > span:nth-child(3) {
-    left: calc(340.723 * var(--u));
-    top: calc(15.5658 * var(--u));
-    height: calc(876.421 * var(--u));
+  @media (max-width: 900px) {
+    .decorative-lines {
+      left: calc(-196.85 * var(--u));
+      top: calc(-221 * var(--u));
+      width: calc(683.378 * var(--u));
+      height: calc(913.038 * var(--u));
+      transform: rotate(24deg);
+    }
+    .decorative-bars {
+      left: calc(152.689 * var(--u));
+      top: calc(40.945 * var(--u));
+      width: calc(378 * var(--u));
+      height: calc(831.148 * var(--u));
+      opacity: 0.5;
+    }
+    .decorative-bars > span {
+      width: calc(37.2773 * var(--u));
+      transform: matrix(1, 0, -0.366083, 0.930582, 0, 0);
+      transform-origin: top left;
+    }
+    .decorative-bars > span:nth-child(1) {
+      left: calc(214.437 * var(--u));
+      top: calc(32.4435 * var(--u));
+      height: calc(578.664 * var(--u));
+    }
+    .decorative-bars > span:nth-child(2) {
+      left: calc(286.709 * var(--u));
+      top: 0;
+      height: calc(783.181 * var(--u));
+    }
+    .decorative-bars > span:nth-child(3) {
+      left: calc(340.723 * var(--u));
+      top: calc(15.5658 * var(--u));
+      height: calc(876.421 * var(--u));
+    }
   }
 </style>
