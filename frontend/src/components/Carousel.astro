@@ -1,14 +1,17 @@
 ---
+import "../styles/carousel.css";
 import { achievements } from "../data/achievements";
 interface Props {
   detailed?: boolean;
 }
 const { detailed = false } = Astro.props;
+const initialIndex = Math.floor(achievements.length / 2);
 ---
 
 <div
   class="carousel"
   data-carousel
+  data-initial-index={initialIndex}
   role="region"
   aria-roledescription="カルーセル"
   aria-label="制作実績"
@@ -42,7 +45,7 @@ const { detailed = false } = Astro.props;
         data-dot
         data-index={index}
         aria-label={`実績 ${index + 1} を表示`}
-        aria-pressed={index === 2 ? "true" : "false"}
+        aria-pressed={index === initialIndex ? "true" : "false"}
       ></button>
     ))}
   </div>
@@ -57,7 +60,7 @@ const { detailed = false } = Astro.props;
         ...carousel.querySelectorAll<HTMLButtonElement>("[data-dot]"),
       ];
       const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
-      let activeIndex = 2;
+      let activeIndex = Number(carousel.dataset.initialIndex);
       let ready = false;
       let userInteracted = false;
       const select = (index: number, smooth = true) => {

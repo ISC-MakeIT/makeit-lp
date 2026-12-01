@@ -8,14 +8,9 @@ import Asset from "../components/Asset.astro";
 import { members } from "../data/members";
 ---
 
-<BaseLayout title="Member" class="member-page">
-  <div class="member-page-lines" aria-hidden="true">
-    <DecorativeBars />
-  </div>
-  <div class="member-page-lines-mobile" aria-hidden="true">
-    <DecorativeBars mobile />
-  </div>
-  <h1 class="member-page-title">Member</h1>
+<BaseLayout title="Members" class="member-page">
+  <DecorativeBars />
+  <h1 class="member-page-title">Members</h1>
   <section class="member-grid" aria-label="メンバー一覧">
     {members.map((member, index) => (
       <article class:list={["member-card", { "extra-member": index >= 8 }]}>
@@ -34,5 +29,13 @@ import { members } from "../data/members";
       </article>
     ))}
   </section>
-  <ContactBanner member />
+  <ContactBanner
+    heading={null}
+    class="member-banner"
+    lines={[
+      "Make IT は初心者・やる気のある人大歓迎！",
+      "まずは体験入部から気軽に活動してみませんか？",
+      "体験入部は下記のリンクから！",
+    ]}
+  />
 </BaseLayout>

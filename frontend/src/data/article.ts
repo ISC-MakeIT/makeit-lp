@@ -5,3 +5,12 @@ export const articleCopy = {
   closing:
     "ほとんど岡田さんを所有個人少し汚辱でしよう本立こんな国家これか教育にに従ってご想像ないたたたて、同じ前はあなたか人形がしから、",
 };
+
+export const articleSections = ["見出し", "見出し見出し見出し", "見出し"].map(
+  (title, index) => ({
+    id: `heading-${index + 1}`,
+    title,
+    subheading: { id: `subheading-${index + 1}`, title: "小見出し" },
+    showMedia: index === 1,
+  }),
+);

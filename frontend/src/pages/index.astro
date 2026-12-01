@@ -1,4 +1,5 @@
 ---
+import "../styles/home.css";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Hero from "../components/Hero.astro";
 import About from "../components/About.astro";
@@ -11,7 +12,7 @@ import ContactBanner from "../components/ContactBanner.astro";
   <Hero />
   <About />
   <section class="section member-preview">
-    <SectionTitle title="Member" />
+    <SectionTitle title="Members" />
     <div class="member-preview-content">
       <div class="member-mosaic" aria-hidden="true">
         <div>
@@ -26,10 +27,9 @@ import ContactBanner from "../components/ContactBanner.astro";
         </div>
       </div>
       <div class="member-preview-copy">
-        <p class="desktop-only">index</p>
-        <p class="mobile-only">index</p>
+        <p>MakeITで活動するメンバーを紹介します。</p>
         <a href="/member/" class="outline-button">
-          Member list
+          Members
         </a>
       </div>
     </div>
