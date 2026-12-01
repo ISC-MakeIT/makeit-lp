@@ -1,19 +1,15 @@
 ---
-import "../styles/home.css";
+import "../styles/hero.css";
 import DecorativeBars from "./DecorativeBars.astro";
+import { joinLink } from "../data/navigation";
 interface Props {
-  recruit?: boolean;
+  tagline?: string;
 }
-const { recruit = false } = Astro.props;
+const { tagline = "If we can try, we can Make IT exciting." } = Astro.props;
 ---
 
 <section class="hero" aria-labelledby="hero-title">
-  <div class="hero-lines" aria-hidden="true">
-    <DecorativeBars />
-  </div>
-  <div class="hero-lines-mobile" aria-hidden="true">
-    <DecorativeBars mobile />
-  </div>
+  <DecorativeBars />
   <div class="hero-content">
     <h1 id="hero-title">
       <img
@@ -24,14 +20,10 @@ const { recruit = false } = Astro.props;
         fetchpriority="high"
       />
     </h1>
-    <p class="hero-tagline">
-      {recruit
-        ? "Would you like to join our club?"
-        : "If we can try, we can Make IT exciting."}
-    </p>
+    <p class="hero-tagline">{tagline}</p>
     <p class="hero-invite">体験入部・案件依頼はこちらから</p>
-    <a class="join-button" href="/invitation/#activity">
-      Join/Job
+    <a class="join-button" href={joinLink.href}>
+      {joinLink.label}
     </a>
   </div>
 </section>
