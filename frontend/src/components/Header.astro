@@ -1,6 +1,7 @@
 ---
 import Asset from "./Asset.astro";
-const path = Astro.url.pathname;
+import NavLink from "./NavLink.astro";
+import { navigation, joinLink } from "../data/navigation";
 ---
 
 <header class="site-header">
@@ -9,28 +10,14 @@ const path = Astro.url.pathname;
   </a>
   <div class="header-actions">
     <nav class="desktop-nav" aria-label="メインナビゲーション">
-      <a
-        href="/blog/"
-        aria-current={path.startsWith("/blog") ? "page" : undefined}
-      >
-        News
-      </a>
-      <a
-        href="/member/"
-        aria-current={path.startsWith("/member") ? "page" : undefined}
-      >
-        Members
-      </a>
-      <a
-        href="https://github.com/ISC-MakeIT"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        GitHub<span class="sr-only">（新しいタブ）</span>
-      </a>
+      {navigation
+        .filter((link) => link.locations.includes("desktop"))
+        .map((link) => (
+          <NavLink link={link} />
+        ))}
     </nav>
-    <a class="join-button" href="/invitation/#activity">
-      Join/Job
+    <a class="join-button" href={joinLink.href}>
+      {joinLink.label}
     </a>
     <button
       class="menu-toggle"
@@ -47,17 +34,11 @@ const path = Astro.url.pathname;
     aria-label="モバイルナビゲーション"
     hidden
   >
-    <a href="/">Top</a>
-    <a href="/blog/">News</a>
-    <a href="/member/">Member</a>
-    <a href="/invitation/">Activity</a>
-    <a
-      href="https://github.com/ISC-MakeIT"
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      GitHub
-    </a>
+    {navigation
+      .filter((link) => link.locations.includes("mobile"))
+      .map((link) => (
+        <NavLink link={link} />
+      ))}
   </nav>
 </header>
 <script>
