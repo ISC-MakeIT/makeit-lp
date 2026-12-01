@@ -3,7 +3,7 @@ import "../../styles/article.css";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Asset from "../../components/Asset.astro";
 import { posts } from "../../data/posts";
-import { articleCopy } from "../../data/article";
+import { articleCopy, articleSections } from "../../data/article";
 export function getStaticPaths() {
   return posts.map((post) => ({
     params: { slug: post.slug },
@@ -27,19 +27,19 @@ const { post } = Astro.props;
         <h1>{post.title}</h1>
         <time datetime={post.date}>{post.displayDate}</time>
       </header>
-      {[1, 2, 3].map((section) => (
-        <section id={`heading-${section}`} class="article-section">
-          <h2>{section === 2 ? "見出し見出し見出し" : "見出し"}</h2>
+      {articleSections.map((section) => (
+        <section id={section.id} class="article-section">
+          <h2>{section.title}</h2>
           <p>{articleCopy.introduction}</p>
           <p>
             {articleCopy.body}
             <br />
             {articleCopy.closing}
           </p>
-          <h3 id={`subheading-${section}`}>小見出し</h3>
+          <h3 id={section.subheading.id}>{section.subheading.title}</h3>
           <p>{articleCopy.introduction}</p>
           <p>{articleCopy.body}</p>
-          {section === 2 && (
+          {section.showMedia && (
             <>
               <figure>
                 <img
@@ -68,10 +68,10 @@ const { post } = Astro.props;
     </article>
     <aside class="article-sidebar" aria-label="記事ナビゲーション">
       <nav class="table-of-contents" aria-label="目次">
-        {[1, 2, 3].map((section) => (
+        {articleSections.map((section) => (
           <div>
-            <a href={`#heading-${section}`}>見出し{section}</a>
-            <a href={`#subheading-${section}`}>小見出し</a>
+            <a href={`#${section.id}`}>{section.title}</a>
+            <a href={`#${section.subheading.id}`}>{section.subheading.title}</a>
           </div>
         ))}
       </nav>
