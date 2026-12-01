@@ -22,6 +22,11 @@ export const navigation: NavigationLink[] = [
     locations: ["mobile", "footer"],
   },
   {
+    label: "Recruit",
+    href: "/recruit/",
+    locations: ["mobile", "footer"],
+  },
+  {
     label: "GitHub",
     href: "https://github.com/ISC-MakeIT",
     external: true,
