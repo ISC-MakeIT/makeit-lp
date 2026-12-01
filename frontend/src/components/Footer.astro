@@ -1,3 +1,8 @@
+---
+import NavLink from "./NavLink.astro";
+import { navigation } from "../data/navigation";
+---
+
 <footer class="site-footer">
   <a class="footer-brand" href="/" aria-label="MakeIT トップページ">
     <span class="footer-wordmark">MakeIT</span>
@@ -6,10 +11,11 @@
   </a>
   <div class="footer-info">
     <nav class="footer-nav" aria-label="フッターナビゲーション">
-      <a href="/#about">About us</a>
-      <a href="/invitation/#activity">Activity</a>
-      <a href="/member/">Members</a>
-      <a href="/blog/">Blog</a>
+      {navigation
+        .filter((link) => link.locations.includes("footer"))
+        .map((link) => (
+          <NavLink link={link} />
+        ))}
     </nav>
     <address>
       <span>Address</span>

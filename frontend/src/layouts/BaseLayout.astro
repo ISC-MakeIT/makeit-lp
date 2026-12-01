@@ -40,27 +40,5 @@ const {
       </main>
       <Footer />
     </div>
-    <script>
-      // Keep the exported SVG's intrinsic dimensions; scale its presentation only.
-      function scaleAsset(target: Element) {
-        const img = target.querySelector("img");
-        if (img && img.naturalWidth) {
-          const scaleX = target.clientWidth / img.naturalWidth;
-          const scaleY = target.clientHeight / img.naturalHeight;
-          img.style.transform = `scale(${scaleX}, ${scaleY})`;
-        }
-      }
-      const observer = new ResizeObserver((entries) => {
-        for (const { target } of entries) scaleAsset(target);
-      });
-      document
-        .querySelectorAll<HTMLElement>("[data-asset]")
-        .forEach((element) => {
-          observer.observe(element);
-          element
-            .querySelector("img")
-            ?.addEventListener("load", () => scaleAsset(element));
-        });
-    </script>
   </body>
 </html>

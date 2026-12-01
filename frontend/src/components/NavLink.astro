@@ -1,0 +1,24 @@
+---
+import type { NavigationLink } from "../data/navigation";
+interface Props {
+  link: NavigationLink;
+}
+const { link } = Astro.props;
+const pathname = link.href.split("#")[0];
+const current =
+  !link.external &&
+  !link.href.includes("#") &&
+  (pathname === "/"
+    ? Astro.url.pathname === "/"
+    : Astro.url.pathname.startsWith(pathname));
+---
+
+<a
+  href={link.href}
+  aria-current={current ? "page" : undefined}
+  target={link.external ? "_blank" : undefined}
+  rel={link.external ? "noopener noreferrer" : undefined}
+>
+  {link.label}
+  {link.external && <span class="sr-only">（新しいタブ）</span>}
+</a>
