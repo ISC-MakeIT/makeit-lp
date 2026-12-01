@@ -1,7 +1,7 @@
 .member-page {
   isolation: isolate;
 }
-.member-page > .decorative-lines {
+.member-page .decorative-lines {
   z-index: -1;
 }
 /* members: desktop and responsive styles */
