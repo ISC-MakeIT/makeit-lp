@@ -321,7 +321,7 @@ u {
 .footer-nav {
   display: flex;
   justify-content: space-between;
-  gap: calc(90 * var(--u));
+  gap: calc(40 * var(--u));
   font-size: calc(32 * var(--u));
   white-space: nowrap;
 }

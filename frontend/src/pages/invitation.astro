@@ -1,5 +1,19 @@
 ---
-import InvitationPage from "../components/InvitationPage.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Hero from "../components/Hero.astro";
+import About from "../components/About.astro";
+import Activity from "../components/Activity.astro";
+import NewsSection from "../components/NewsSection.astro";
+import SectionTitle from "../components/SectionTitle.astro";
+import ContactBanner from "../components/ContactBanner.astro";
 ---
 
-<InvitationPage />
+<BaseLayout title="Activity" class="invitation-page">
+  <Hero />
+  <About />
+  <Activity>
+    <SectionTitle slot="heading" title="Activity" class="mobile-only" />
+  </Activity>
+  <NewsSection title="News" />
+  <ContactBanner />
+</BaseLayout>
