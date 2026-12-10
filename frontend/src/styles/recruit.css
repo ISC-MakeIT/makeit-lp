@@ -1,0 +1,15 @@
+.achievements-section {
+  margin-top: calc(160 * var(--u));
+}
+.achievements-section .section {
+  margin-top: 0;
+  text-align: right;
+}
+.achievements-section .carousel {
+  margin-top: calc(80 * var(--u));
+}
+@media (max-width: 900px) {
+  .achievements-section {
+    margin-top: calc(120 * var(--u));
+  }
+}
