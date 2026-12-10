@@ -1,0 +1,117 @@
+.carousel {
+  margin-top: calc(60 * var(--u));
+  position: relative;
+}
+.carousel-window {
+  position: relative;
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #fff 20.0158%,
+    #fff 80%,
+    transparent
+  );
+  mask-size: 100% 100%;
+  mask-repeat: no-repeat;
+}
+.carousel-track {
+  display: flex;
+  gap: calc(64 * var(--u));
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding: 0 calc(760 * var(--u));
+  position: relative;
+}
+.carousel-track::-webkit-scrollbar {
+  display: none;
+}
+.achievement-card {
+  display: block;
+  flex: 0 0 calc(400 * var(--u));
+  border: 1px solid #666;
+  border-radius: calc(5 * var(--u));
+  overflow: hidden;
+  scroll-snap-align: center;
+  background: #333;
+  min-height: calc(520 * var(--u));
+  transition: border-color 0.18s;
+}
+.achievement-card:hover {
+  border-color: white;
+}
+.achievement-image {
+  height: calc(240 * var(--u));
+  background: #d9d9d9;
+}
+.achievement-body {
+  padding: calc(32 * var(--u));
+  min-height: calc(280 * var(--u));
+}
+.achievement-body > h3 {
+  font-size: calc(32 * var(--u));
+  line-height: 1.35;
+  font-weight: 400;
+}
+.achievement-body > p {
+  font-size: calc(20 * var(--u));
+  margin-top: calc(32 * var(--u));
+  color: #ddd;
+}
+.carousel-dots {
+  display: flex;
+  justify-content: center;
+  gap: calc(32 * var(--u));
+  margin-top: calc(80 * var(--u));
+}
+.carousel-dots > button {
+  padding: 0;
+  border: 0;
+  position: relative;
+  width: calc(20 * var(--u));
+  height: calc(20 * var(--u));
+  border-radius: 50%;
+  background: #666;
+}
+.carousel-dots > button[aria-pressed="true"] {
+  background: #fff;
+}
+@media (max-width: 900px) {
+  .carousel {
+    margin-top: calc(80 * var(--u));
+  }
+  .carousel-window {
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      #fff 29.7642%,
+      #fff 69.7225%,
+      transparent
+    );
+  }
+  .carousel-track {
+    gap: calc(32 * var(--u));
+    padding: 0 calc(244 * var(--u));
+  }
+  .achievement-card {
+    flex-basis: calc(280 * var(--u));
+    min-height: calc(392 * var(--u));
+  }
+  .achievement-image {
+    height: calc(168 * var(--u));
+  }
+  .achievement-body {
+    min-height: calc(224 * var(--u));
+    padding: calc(16 * var(--u));
+  }
+  .achievement-body > h3 {
+    font-size: calc(24 * var(--u));
+  }
+  .achievement-body > p {
+    font-size: calc(20 * var(--u));
+    margin-top: calc(16 * var(--u));
+  }
+  .carousel-dots {
+    margin-top: calc(40 * var(--u));
+  }
+}

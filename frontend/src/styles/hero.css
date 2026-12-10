@@ -1,0 +1,67 @@
+.hero {
+  position: relative;
+  height: calc(970 * var(--u));
+  overflow: hidden;
+}
+.hero-content {
+  position: absolute;
+  left: calc(890 * var(--u));
+  top: calc(281 * var(--u));
+  width: calc(816 * var(--u));
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+}
+.hero h1 {
+  width: calc(766 * var(--u));
+  align-self: flex-start;
+}
+.hero h1 img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.hero-tagline {
+  font-size: calc(48 * var(--u));
+  font-weight: 500;
+  margin-top: calc(28 * var(--u));
+  white-space: nowrap;
+}
+.hero-invite {
+  font-size: calc(36 * var(--u));
+  font-weight: 600;
+  margin-top: calc(126 * var(--u));
+  white-space: nowrap;
+}
+.hero-content > .join-button {
+  margin-top: calc(40 * var(--u));
+}
+@media (max-width: 900px) {
+  .hero {
+    height: calc(970 * var(--u));
+  }
+  .hero-content {
+    left: calc(64 * var(--u));
+    top: calc(278 * var(--u));
+    width: calc(640 * var(--u));
+    background: #1114;
+    border-radius: calc(24 * var(--u));
+    padding: calc(40 * var(--u)) 0;
+    z-index: 1;
+  }
+  .hero h1 {
+    width: calc(560 * var(--u));
+    align-self: center;
+  }
+  .hero-tagline {
+    font-size: calc(32 * var(--u));
+    margin-top: calc(14 * var(--u));
+  }
+  .hero-invite {
+    font-size: calc(36 * var(--u));
+    margin-top: calc(71 * var(--u));
+  }
+  .hero-content > .join-button {
+    margin-top: calc(40 * var(--u));
+  }
+}

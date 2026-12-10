@@ -1,0 +1,44 @@
+---
+import SectionTitle from "./SectionTitle.astro";
+import { joinLink } from "../data/navigation";
+interface Props {
+  heading?: string | null;
+  lines?: string[];
+  class?: string;
+}
+const {
+  heading = "Contact",
+  lines = [
+    "Make IT は初心者・やる気のある人大歓迎！",
+    "お仕事のご依頼もお待ちしています。",
+    "仮入部・仕事のご依頼は下記のリンクから！",
+  ],
+  class: className,
+} = Astro.props;
+---
+
+<section
+  class:list={["section", "contact-banner", className]}
+  aria-label="入部・お仕事について"
+>
+  <div class="banner-glows" aria-hidden="true">
+    <span class="glow glow-one"></span>
+    <span class="glow glow-two"></span>
+    <span class="glow glow-three"></span>
+    <span class="glow glow-four"></span>
+  </div>
+  <div class="banner-content">
+    {heading && <SectionTitle title={heading} />}
+    <p>
+      {lines.map((line, index) => (
+        <>
+          {index > 0 && <br />}
+          {line}
+        </>
+      ))}
+    </p>
+    <a href={joinLink.href} class="join-button">
+      {joinLink.label}
+    </a>
+  </div>
+</section>
